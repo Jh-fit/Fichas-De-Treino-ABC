@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guia Completo - Sistema Premium de Treino</title>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #dc0000;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #000;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #dc0000;
+        }
+
+        h3 {
+            color: #dc0000;
+            font-size: 1.3em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box {
+            background: #f5f5f5;
+            border-left: 5px solid #dc0000;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .feature-box h4 {
+            color: #000;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .step {
+            background: #e7f3ff;
+            border-left: 5px solid #0066cc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #0066cc;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .tip {
+            background: #fff9e6;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .tip strong {
+            color: #856404;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning strong {
+            color: #721c24;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .success strong {
+            color: #155724;
+        }
+
+        code {
+            background: #2d2d2d;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .screenshot {
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .screenshot-title {
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 2px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #dc0000;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .button-example {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #dc0000;
+            color: white;
+            border-radius: 8px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .toc {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            color: #000;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+<h1>📚 Guia Completo</h1>
+<p class="subtitle">Sistema Premium de Fichas de Treino</p>
+<!-- ÍNDICE -->
+<div class="toc">
+<h3>📑 Índice</h3>
+<ul>
+<li><a href="#introducao">1. Introdução</a></li>
+<li><a href="#primeiros-passos">2. Primeiros Passos</a></li>
+<li><a href="#funcionalidades">3. Funcionalidades</a></li>
+<li><a href="#passo-a-passo">4. Passo a Passo do Treino</a></li>
+<li><a href="#dicas">5. Dicas e Melhores Práticas</a></li>
+<li><a href="#solucao-problemas">6. Solução de Problemas</a></li>
+
+</ul>
+</div>
+<!-- INTRODUÇÃO -->
+<h2 id="introducao">1. Introdução 🎯</h2>
+<p>Bem-vindo ao <strong>Sistema Premium de Fichas de Treino</strong>! Este sistema foi desenvolvido para transformar sua experiência de treino, oferecendo recursos profissionais que vão te ajudar a:</p>
+<div class="feature-box">
+<h4>✅ Acompanhar sua evolução</h4>
+<p>Histórico completo dos últimos 5 treinos com comparação automática</p>
+</div>
+<div class="feature-box">
+<h4>✅ Controlar volume de treino</h4>
+<p>Cálculo automático do volume total (kg × reps × séries)</p>
+</div>
+<div class="feature-box">
+<h4>✅ Gerenciar tempo</h4>
+<p>Cronômetro total do treino + timer de descanso por exercício</p>
+</div>
+<div class="feature-box">
+<h4>✅ Avaliar percepção de esforço</h4>
+<p>Sistema RPE (Rate of Perceived Exertion) para feedback estruturado</p>
+</div>
+<div class="feature-box">
+<h4>✅ Nunca perder dados</h4>
+<p>Tudo salvo automaticamente no seu dispositivo</p>
+</div>
+<!-- PRIMEIROS PASSOS -->
+<h2 id="primeiros-passos">2. Primeiros Passos 🚀</h2>
+<h3>📱 Acessando as Fichas</h3>
+<p>Você tem 3 fichas de treino disponíveis:</p>
+<table>
+<tr>
+<th>Ficha</th>
+<th>Foco</th>
+<th>Exercícios</th>
+<th>Séries Total</th>
+</tr>
+<tr>
+<td><strong>Treino A</strong></td>
+<td>Peito, Ombro e Tríceps</td>
+<td>7</td>
+<td>25</td>
+</tr>
+<tr>
+<td><strong>Treino B</strong></td>
+<td>Costas e Bíceps</td>
+<td>7</td>
+<td>25</td>
+</tr>
+<tr>
+<td><strong>Treino C</strong></td>
+<td>Pernas e Glúteos</td>
+<td>7</td>
+<td>26</td>
+</tr>
+</table>
+<div class="step">
+<span class="step-number">1</span>
+<strong>Abra o arquivo HTML</strong><br/>
+            Dê dois cliques no arquivo (exemplo: treino_a_premium.html)
+        </div>
+<div class="step">
+<span class="step-number">2</span>
+<strong>O navegador abrirá</strong><br/>
+            A ficha será carregada (funciona offline!)
+        </div>
+<div class="step">
+<span class="step-number">3</span>
+<strong>Comece a treinar!</strong><br/>
+            Tudo será salvo automaticamente
+        </div>
+<div class="tip">
+<strong>💡 Dica:</strong> Salve os arquivos HTML em um local de fácil acesso no seu celular ou computador. Você pode criar um atalho na tela inicial!
+        </div>
+<!-- FUNCIONALIDADES -->
+<h2 id="funcionalidades">3. Funcionalidades Detalhadas 🔧</h2>
+<h3>⏱️ Cronômetro Total do Treino</h3>
+<div class="screenshot">
+<div class="screenshot-title">Localização: Topo da tela</div>
+<div style="background: #fff; padding: 20px; border-radius: 10px;">
+<p><strong>⏱️ Tempo Total: 00:00:00</strong></p>
+<p>
+<span class="button-example">▶️ Iniciar Treino</span>
+<span class="button-example" style="background: #ffc107; color: #000;">⏸️ Pausar</span>
+<span class="button-example" style="background: #000;">⏹️ Finalizar</span>
+</p>
+</div>
+</div>
+<p><strong>Como usar:</strong></p>
+<ul>
+<li>Clique <strong>"Iniciar Treino"</strong> quando começar</li>
+<li>O tempo começa a contar automaticamente</li>
+<li>Pode pausar e retomar quando quiser</li>
+<li>Finaliza automaticamente ao completar 100%</li>
+</ul>
+<div class="success">
+<strong>✅ Benefício:</strong> Controle total do tempo de treino. Ideal para quem tem tempo limitado ou quer otimizar a densidade do treino.
+        </div>
+<h3>📊 Dashboard de Estatísticas</h3>
+<div class="screenshot">
+<div class="screenshot-title">Estatísticas em tempo real</div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 20px; background: #fff; border-radius: 10px;">
+<div style="background: #f5f5f5; padding: 15px; border-radius: 8px; border-left: 5px solid #dc0000;">
+<div style="font-size: 0.9em; color: #666;">📊 Volume Total</div>
+<div style="font-size: 1.5em; font-weight: bold;">5.600 <span style="font-size: 0.6em; color: #999;">kg</span></div>
+</div>
+<div style="background: #f5f5f5; padding: 15px; border-radius: 8px; border-left: 5px solid #dc0000;">
+<div style="font-size: 0.9em; color: #666;">✅ Séries Completas</div>
+<div style="font-size: 1.5em; font-weight: bold;">12<span style="font-size: 0.6em; color: #999;">/25</span></div>
+</div>
+<div style="background: #f5f5f5; padding: 15px; border-radius: 8px; border-left: 5px solid #dc0000;">
+<div style="font-size: 0.9em; color: #666;">💪 Exercícios</div>
+<div style="font-size: 1.5em; font-weight: bold;">2<span style="font-size: 0.6em; color: #999;">/7</span></div>
+</div>
+</div>
+</div>
+<p><strong>O que mostra:</strong></p>
+<ul>
+<li><strong>Volume Total:</strong> Soma de todas as cargas × reps (atualizado em tempo real)</li>
+<li><strong>Séries Completas:</strong> Quantas séries você já completou do total</li>
+<li><strong>Exercícios:</strong> Quantos exercícios você finalizou completamente</li>
+</ul>
+<h3>📈 Histórico e Comparação</h3>
+<div class="feature-box">
+<h4>Sistema inteligente de evolução</h4>
+<p>Salva automaticamente os últimos 5 treinos e compara com o treino atual</p>
+</div>
+<p><strong>Como funciona:</strong></p>
+<ol>
+<li>Ao finalizar um treino (100%), todos os dados são salvos</li>
+<li>Na próxima vez que abrir, verá <strong>"Última vez: 80kg × 10 reps"</strong></li>
+<li>Clique em <strong>"Ver Histórico"</strong> para ver os 5 últimos treinos</li>
+</ol>
+<div class="code-block">
+📈 Histórico de Treinos [Ver Histórico]
+
+📅 24/04/2026 (Último treino)
+⏱️ Duração: 00:47:32 | 📊 Volume: 6.060kg
+
+📅 21/04/2026
+⏱️ Duração: 00:52:15 | 📊 Volume: 5.850kg
+
+📅 18/04/2026
+⏱️ Duração: 00:45:20 | 📊 Volume: 5.600kg
+        </div>
+<div class="success">
+<strong>✅ Benefício:</strong> Veja sua evolução clara! Compare volumes, tempos e cargas entre treinos.
+        </div>
+<h3>📈 Volume Calculado</h3>
+<p><strong>Fórmula:</strong> Volume = Peso × Repetições × Número de Séries</p>
+<div class="code-block">
+Exemplo:
+Supino Reto: 80kg × 10 reps × 4 séries = 3.200kg
+Inclinado: 60kg × 12 reps × 4 séries = 2.880kg
+Crucifixo: 30kg × 15 reps × 3 séries = 1.350kg
+
+Volume Total = 7.430kg
+        </div>
+<p><strong>Por que é importante?</strong></p>
+<ul>
+<li>Controle de progressão de carga</li>
+<li>Evita overtraining</li>
+<li>Periodização inteligente</li>
+<li>Comparação objetiva entre treinos</li>
+</ul>
+<h3>🎯 Sistema RPE (Percepção de Esforço)</h3>
+<div class="screenshot">
+<div class="screenshot-title">Avaliação Global do Treino</div>
+<div style="background: #fff9e6; padding: 20px; border-radius: 10px; border: 2px solid #ffc107;">
+<h4 style="color: #856404; margin-bottom: 15px;">🎯 Como foi o treino de hoje?</h4>
+<p><strong>Percepção de Esforço Geral (RPE - 1 a 10):</strong></p>
+<div style="display: flex; gap: 5px; margin: 10px 0; flex-wrap: wrap;">
+<button style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid #ffc107; background: white; font-weight: bold;">1</button>
+<button style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid #ffc107; background: white; font-weight: bold;">2</button>
+<button style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid #ffc107; background: white; font-weight: bold;">3</button>
+<button style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid #ffc107; background: white; font-weight: bold;">...</button>
+<button style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid #ffc107; background: #ffc107; color: white; font-weight: bold;">8</button>
+<button style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid #ffc107; background: white; font-weight: bold;">9</button>
+<button style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid #ffc107; background: white; font-weight: bold;">10</button>
+</div>
+<p style="font-size: 0.85em; color: #666; margin-bottom: 10px;">1-3: Muito leve | 4-6: Moderado | 7-8: Pesado | 9-10: Máximo esforço</p>
+</div>
+</div>
+<table>
+<tr>
+<th>RPE</th>
+<th>Sensação</th>
+<th>Quando usar</th>
+</tr>
+<tr>
+<td>1-3</td>
+<td>Muito Leve</td>
+<td>Aquecimento, recuperação ativa</td>
+</tr>
+<tr>
+<td>4-6</td>
+<td>Moderado</td>
+<td>Volume de treino, hipertrofia</td>
+</tr>
+<tr>
+<td>7-8</td>
+<td>Pesado</td>
+<td>Treino intenso, força</td>
+</tr>
+<tr>
+<td>9-10</td>
+<td>Máximo</td>
+<td>Testes de carga máxima, séries finais</td>
+</tr>
+</table>
+<div class="tip">
+<strong>💡 Dica:</strong> O RPE é subjetivo! Um 8/10 para você pode ser diferente do 8/10 de outra pessoa. O importante é ser consistente nas suas avaliações.
+        </div>
+<!-- PASSO A PASSO -->
+<h2 id="passo-a-passo">4. Passo a Passo do Treino Completo 📝</h2>
+<h3>📍 Antes do Treino</h3>
+<div class="step">
+<span class="step-number">1</span>
+<strong>Abra a ficha do dia</strong><br/>
+            Treino A, B ou C dependendo da sua divisão
+        </div>
+<div class="step">
+<span class="step-number">2</span>
+<strong>Verifique o histórico</strong><br/>
+            Clique em "Ver Histórico" para ver suas cargas anteriores
+        </div>
+<div class="step">
+<span class="step-number">3</span>
+<strong>Clique "Iniciar Treino"</strong><br/>
+            O cronômetro total começa a contar
+        </div>
+<h3>💪 Durante o Treino</h3>
+<div class="step">
+<span class="step-number">1</span>
+<strong>Veja a carga anterior</strong><br/>
+            Badge mostra: "Última vez: 80kg × 10 reps"
+        </div>
+<div class="step">
+<span class="step-number">2</span>
+<strong>Execute a série</strong><br/>
+            Faça o exercício com a técnica correta
+        </div>
+<div class="step">
+<span class="step-number">3</span>
+<strong>Anote a carga e reps</strong><br/>
+            Digite: [85] kg × [10] reps
+        </div>
+<div class="step">
+<span class="step-number">4</span>
+<strong>Marque a série</strong><br/>
+            Clique no botão [✓] - ele ficará vermelho
+        </div>
+<div class="step">
+<span class="step-number">5</span>
+<strong>Inicie o descanso</strong><br/>
+            Clique em "⏱️ Iniciar Descanso"
+        </div>
+<div class="step">
+<span class="step-number">6</span>
+<strong>Aguarde o timer</strong><br/>
+            Ele conta: 90s → 89s → ... → 0
+        </div>
+<div class="step">
+<span class="step-number">7</span>
+<strong>Timer termina</strong><br/>
+            Som toca 🔔 + Botão pisca laranja
+        </div>
+<div class="step">
+<span class="step-number">8</span>
+<strong>Clique "Iniciar Próxima Série"</strong><br/>
+            Série 2 é marcada automaticamente (SEM iniciar timer)
+        </div>
+<div class="step">
+<span class="step-number">9</span>
+<strong>Repita para todas as séries</strong><br/>
+            Continue até completar o exercício
+        </div>
+<div class="success">
+<strong>✅ Acompanhamento:</strong> Veja o volume sendo calculado em tempo real! Dashboard atualiza automaticamente.
+        </div>
+<h3>🎯 Ao Final do Treino</h3>
+<div class="step">
+<span class="step-number">1</span>
+<strong>Complete todos os exercícios</strong><br/>
+            Quando atingir 100%, o modal aparece automaticamente
+        </div>
+<div class="step">
+<span class="step-number">2</span>
+<strong>Desça até a seção RPE</strong><br/>
+            Antes de clicar no modal, role para baixo
+        </div>
+<div class="step">
+<span class="step-number">3</span>
+<strong>Avalie seu esforço (1-10)</strong><br/>
+            Clique no número que representa como você se sentiu
+        </div>
+<div class="step">
+<span class="step-number">4</span>
+<strong>Escreva feedback (opcional)</strong><br/>
+            "Bom pump no peito, energia boa, próximo treino aumentar carga no supino"
+        </div>
+<div class="step">
+<span class="step-number">5</span>
+<strong>Escreva notas gerais (opcional)</strong><br/>
+            Observações adicionais sobre o treino
+        </div>
+<div class="step">
+<span class="step-number">6</span>
+<strong>Volte para o modal</strong><br/>
+            Role para cima ou clique em qualquer lugar fora do modal
+        </div>
+<div class="step">
+<span class="step-number">7</span>
+<strong>Veja as estatísticas finais</strong><br/>
+            Tempo total, volume, séries, exercícios
+        </div>
+<div class="step">
+<span class="step-number">8</span>
+<strong>Clique "Até o próximo treino! 💪"</strong><br/>
+            Treino salvo no histórico + Reset automático
+        </div>
+<div class="success">
+<strong>✅ Pronto!</strong> Treino salvo, séries resetadas, cargas mantidas, pronto para o próximo treino!
+        </div>
+<!-- DICAS -->
+<h2 id="dicas">5. Dicas e Melhores Práticas 💡</h2>
+<h3>📈 Para Maximizar Resultados</h3>
+<div class="tip">
+<strong>💡 Progressão de Carga:</strong><br/>
+            Sempre tente aumentar 2.5kg quando conseguir fazer todas as repetições com boa forma. Use o badge "Última vez" como referência.
+        </div>
+<div class="tip">
+<strong>💡 Consistência RPE:</strong><br/>
+            Avalie sempre com a mesma escala. Um treino 8/10 hoje deve ser similar em intensidade a um 8/10 da semana passada.
+        </div>
+<div class="tip">
+<strong>💡 Volume Semanal:</strong><br/>
+            Compare o volume total da semana (A+B+C). Aumento gradual de 5-10% por semana é ideal.
+        </div>
+<div class="tip">
+<strong>💡 Descanso Adequado:</strong><br/>
+            Respeite os timers! Descanso muito curto = perda de performance. Descanso muito longo = perda de intensidade.
+        </div>
+<h3>⚠️ Evite Estes Erros</h3>
+<div class="warning">
+<strong>❌ Não registrar dados:</strong><br/>
+            Marque SEMPRE as cargas e reps. Sem dados = sem evolução rastreável.
+        </div>
+<div class="warning">
+<strong>❌ Ignorar o RPE:</strong><br/>
+            O RPE detecta overtraining! Se todo treino está 9-10/10, você precisa de um deload.
+        </div>
+<div class="warning">
+<strong>❌ Não comparar com histórico:</strong><br/>
+            Use o histórico para tomar decisões! Cargas estagnadas? Volume caindo? Ajuste necessário.
+        </div>
+<div class="warning">
+<strong>❌ Pular aquecimento:</strong><br/>
+            Mesmo que o sistema não tenha série de aquecimento, sempre aqueça antes!
+        </div>
+<!-- SOLUÇÃO DE PROBLEMAS -->
+<h2 id="solucao-problemas">6. Solução de Problemas 🔧</h2>
+<h3>❓ Perguntas Frequentes</h3>
+<div class="feature-box">
+<h4>P: Meus dados foram apagados! O que fazer?</h4>
+<p><strong>R:</strong> Os dados ficam salvos no localStorage do navegador. Se você limpar o cache/histórico do navegador, os dados serão apagados. Para evitar:</p>
+<ul>
+<li>Não limpe dados do navegador</li>
+<li>Use sempre o mesmo navegador</li>
+<li>Anote cargas importantes em um caderno como backup</li>
+</ul>
+</div>
+<div class="feature-box">
+<h4>P: Mudei de celular, como transferir dados?</h4>
+<p><strong>R:</strong> Atualmente os dados ficam no dispositivo. No novo celular, você começará do zero. Anote suas cargas principais antes de trocar.</p>
+</div>
+<div class="feature-box">
+<h4>P: O timer não está funcionando</h4>
+<p><strong>R:</strong> Certifique-se de que o JavaScript está habilitado no navegador. Atualize a página (F5).</p>
+</div>
+<div class="feature-box">
+<h4>P: Volume está calculando errado</h4>
+<p><strong>R:</strong> Verifique se preencheu tanto kg quanto reps. Volume só calcula quando ambos estão preenchidos.</p>
+</div>
+<div class="feature-box">
+<h4>P: Histórico não aparece</h4>
+<p><strong>R:</strong> O histórico só aparece APÓS completar o primeiro treino 100%. Antes disso, mostrará "Nenhum treino anterior".</p>
+</div>
+<div class="feature-box">
+<h4>P: Posso usar em modo offline?</h4>
+<p><strong>R:</strong> SIM! O sistema funciona 100% offline. Não precisa de internet depois de baixar o arquivo.</p>
+</div>
+<div class="feature-box">
+<h4>P: Várias pessoas podem usar no mesmo celular?</h4>
+<p><strong>R:</strong> NÃO recomendado. Cada pessoa deve ter seu próprio arquivo/navegador, pois os dados se misturariam.</p>
+</div>
+<!-- PERSONALIZAÇÃO -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- CONCLUSÃO -->
+<h2>🎉 Conclusão</h2>
+<div class="success">
+<strong>✅ Você está pronto!</strong><br/>
+            Agora você tem todas as ferramentas para maximizar seus resultados. Use o sistema de forma consistente e veja sua evolução acontecer!
+        </div>
+<div class="feature-box">
+<h4>📞 Suporte</h4>
+<p>Dúvidas? Entre em contato com seu personal trainer!</p>
+</div>
+<div style="text-align: center; margin-top: 40px; padding: 30px; background: #f5f5f5; border-radius: 15px;">
+<h3 style="color: #dc0000; margin-bottom: 15px;">💪 Bons Treinos!</h3>
+<p style="font-size: 1.2em; color: #666;">Consistência + Sistema Premium = Resultados Garantidos</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Treino Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 3px solid #dc0000;
+        }
+
+        .header h1 {
+            color: #dc0000;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #ffffff;
+            font-size: 1.1em;
+        }
+
+        /* CRONÔMETRO TOTAL DO TREINO */
+        .workout-timer {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 2px solid #000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .timer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .timer-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .timer-value {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #dc0000;
+        }
+
+        .timer-controls button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .start-workout-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .pause-workout-btn {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .stop-workout-btn {
+            background: #dc0000;
+            color: white;
+        }
+
+        /* STATS DASHBOARD */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #dc0000;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .stat-unit {
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        /* HISTÓRICO E COMPARAÇÃO */
+        .history-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 2px solid #000;
+        }
+
+        .history-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .history-toggle {
+            background: #dc0000;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        .history-content {
+            display: none;
+        }
+
+        .history-content.show {
+            display: block;
+        }
+
+        .history-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #28a745;
+        }
+
+        .history-date {
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 5px;
+        }
+
+        .history-data {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .comparison-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .comparison-up {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .comparison-down {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .comparison-same {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        /* EXERCÍCIOS */
+        .workout-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid #000;
+        }
+
+        .exercise {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #dc0000;
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .exercise-name {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .last-workout-badge {
+            background: #e7f3ff;
+            color: #0066cc;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .exercise-details {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .video-btn {
+            display: inline-block;
+            background: #dc0000;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .sets-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .set-btn {
+            padding: 10px 20px;
+            border: 2px solid #000;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .set-btn.completed {
+            background: #dc0000;
+            color: white;
+            border-color: #dc0000;
+        }
+
+        /* CAMPOS DE CARGA E REPS */
+        .sets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .set-input-group {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        .set-input-label {
+            font-size: 0.85em;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .set-inputs {
+            display: flex;
+            gap: 5px;
+        }
+
+        .weight-input, .reps-input {
+            width: 55px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .input-unit {
+            font-size: 0.8em;
+            color: #999;
+        }
+
+        /* RPE - SISTEMA DE FEEDBACK */
+        .rpe-section {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 2px solid #ffc107;
+        }
+
+        .rpe-title {
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .rpe-scale {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .rpe-btn {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #ffc107;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .rpe-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .rpe-btn.selected {
+            background: #ffc107;
+            color: white;
+        }
+
+        .rpe-feedback {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        /* VOLUME CALCULADO */
+        .volume-display {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .volume-title {
+            font-weight: 600;
+            color: #0066cc;
+            margin-bottom: 5px;
+        }
+
+        .volume-value {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .observation-field {
+            background: #fffbe6;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffd700;
+        }
+
+        .observation-label {
+            font-weight: 600;
+            color: #856404;
+            font-size: 0.9em;
+        }
+
+        .observation-text {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .timer-btn {
+            padding: 10px 20px;
+            background: #000;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .timer-btn:hover {
+            background: #dc0000;
+        }
+
+        .timer-btn.blinking {
+            animation: blink 1.5s infinite;
+            background: #ff6600;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .timer-display {
+            display: inline-block;
+            background: #dc0000;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        .progress-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #000 0%, #dc0000 100%);
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: #000;
+            margin-top: 10px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            animation: modalPop 0.5s;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 2em;
+            font-weight: 700;
+            color: #dc0000;
+            margin-bottom: 20px;
+        }
+
+        .modal-stats {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .modal-stat-item {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .close-modal-btn {
+            background: #dc0000;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .notes-section {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .notes-section h3 {
+            margin-bottom: 15px;
+        }
+
+        .notes-section textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .sets-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏋️ Minha Ficha de Treino</h1>
+            <p>Treino B - Costas e Bíceps</p>
+        </div>
+
+        <!-- CRONÔMETRO TOTAL DO TREINO -->
+        <div class="workout-timer">
+            <div class="timer-info">
+                <span class="timer-label">⏱️ Tempo Total:</span>
+                <span class="timer-value" id="totalTimer">00:00:00</span>
+            </div>
+            <div class="timer-controls">
+                <button class="start-workout-btn" id="startWorkoutBtn" onclick="startWorkoutTimer()">▶️ Iniciar Treino</button>
+                <button class="pause-workout-btn" id="pauseWorkoutBtn" style="display:none;" onclick="pauseWorkoutTimer()">⏸️ Pausar</button>
+                <button class="stop-workout-btn" id="stopWorkoutBtn" style="display:none;" onclick="stopWorkoutTimer()">⏹️ Finalizar</button>
+            </div>
+        </div>
+
+        <!-- STATS DASHBOARD -->
+        <div class="stats-dashboard">
+            <div class="stat-card">
+                <div class="stat-label">📊 Volume Total</div>
+                <div class="stat-value" id="totalVolume">0<span class="stat-unit">kg</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">✅ Séries Completas</div>
+                <div class="stat-value" id="completedSets">0<span class="stat-unit">/28</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">💪 Exercícios</div>
+                <div class="stat-value" id="completedExercises">0<span class="stat-unit">/7</span></div>
+            </div>
+        </div>
+
+        <!-- HISTÓRICO E COMPARAÇÃO -->
+        <div class="history-section">
+            <div class="history-title">
+                📈 Histórico de Treinos
+                <button class="history-toggle" onclick="toggleHistory()">Ver Histórico</button>
+            </div>
+            <div class="history-content" id="historyContent">
+                <p style="color: #666;">Nenhum treino anterior registrado. Complete este treino para começar seu histórico!</p>
+            </div>
+        </div>
+
+        <!-- PROGRESSO -->
+        <div class="progress-section">
+            <h3>Progresso do Treino</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <p class="progress-text" id="progressText">0% completo</p>
+        </div>
+
+        <!-- EXERCÍCIOS -->
+        <div class="workout-card">
+            <div class="exercise" data-exercise="1">
+                <div class="exercise-header">
+                    <div class="exercise-name">Barra Fixa (ou Puxada Frontal)</div>
+                    <div class="last-workout-badge" id="lastWorkout1">Última vez: -</div>
+                </div>
+                <div class="exercise-details">4 séries × 8-12 repetições | Descanso: 90s</div>
+                <a href="https://www.youtube.com/watch?v=eGo4IYlbE5g" target="_blank" class="video-btn">📹 Ver Demonstração</a>
+
+                <div class="sets-grid">
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 1</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="1" data-set="1" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="1" data-set="1" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 2</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="1" data-set="2" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="1" data-set="2" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 3</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="1" data-set="3" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="1" data-set="3" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 4</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="1" data-set="4" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="1" data-set="4" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+                </div>
+
+                <div class="volume-display">
+                    <div class="volume-title">Volume deste exercício:</div>
+                    <div class="volume-value" id="exerciseVolume1">0 kg</div>
+                </div>
+
+                <div class="observation-field">
+                    <span class="observation-label">💡 Dica Técnica:</span>
+                    <span class="observation-text">Puxar com o peito, evitar usar muito o bíceps, focar nas costas</span>
+                </div>
+
+                <button class="timer-btn" onclick="startTimer(90, this)">⏱️ Iniciar Descanso</button>
+                <span class="timer-display" style="display: none;">0:00</span>
+            </div>
+
+            <!-- EXERCÍCIO 2 -->
+            <div class="exercise" data-exercise="2">
+                <div class="exercise-header">
+                    <div class="exercise-name">Remada Curvada com Barra</div>
+                    <div class="last-workout-badge" id="lastWorkout2">Última vez: -</div>
+                </div>
+                <div class="exercise-details">4 séries × 8-10 repetições | Descanso: 90s</div>
+                <a href="https://www.youtube.com/watch?v=FWJR5Ve8bnQ" target="_blank" class="video-btn">📹 Ver Demonstração</a>
+
+                <div class="sets-grid">
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 1</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="2" data-set="1" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="2" data-set="1" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 2</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="2" data-set="2" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="2" data-set="2" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 3</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="2" data-set="3" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="2" data-set="3" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 4</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="2" data-set="4" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="2" data-set="4" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+                </div>
+
+                <div class="volume-display">
+                    <div class="volume-title">Volume deste exercício:</div>
+                    <div class="volume-value" id="exerciseVolume2">0 kg</div>
+                </div>
+
+                <div class="observation-field">
+                    <span class="observation-label">💡 Dica Técnica:</span>
+                    <span class="observation-text">Manter joelhos levemente flexionados, puxar barra até o abdômen</span>
+                </div>
+
+                <button class="timer-btn" onclick="startTimer(90, this)">⏱️ Iniciar Descanso</button>
+                <span class="timer-display" style="display: none;">0:00</span>
+            </div>
+
+            <!-- EXERCÍCIO 3 -->
+            <div class="exercise" data-exercise="3">
+                <div class="exercise-header">
+                    <div class="exercise-name">Remada Cavalinho</div>
+                    <div class="last-workout-badge" id="lastWorkout3">Última vez: -</div>
+                </div>
+                <div class="exercise-details">3 séries × 10-12 repetições | Descanso: 75s</div>
+                <a href="https://www.youtube.com/watch?v=kBWAon7ItDw" target="_blank" class="video-btn">📹 Ver Demonstração</a>
+
+                <div class="sets-grid">
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 1</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="3" data-set="1" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="3" data-set="1" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 2</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="3" data-set="2" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="3" data-set="2" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 3</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="3" data-set="3" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="3" data-set="3" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+                </div>
+
+                <div class="volume-display">
+                    <div class="volume-title">Volume deste exercício:</div>
+                    <div class="volume-value" id="exerciseVolume3">0 kg</div>
+                </div>
+
+                <div class="observation-field">
+                    <span class="observation-label">💡 Dica Técnica:</span>
+                    <span class="observation-text">Apoiar peito no banco, puxar cotovelos para trás</span>
+                </div>
+
+                <button class="timer-btn" onclick="startTimer(75, this)">⏱️ Iniciar Descanso</button>
+                <span class="timer-display" style="display: none;">0:00</span>
+            </div>
+
+            <!-- EXERCÍCIO 4 -->
+            <div class="exercise" data-exercise="4">
+                <div class="exercise-header">
+                    <div class="exercise-name">Pulldown com Corda</div>
+                    <div class="last-workout-badge" id="lastWorkout4">Última vez: -</div>
+                </div>
+                <div class="exercise-details">4 séries × 10-12 repetições | Descanso: 75s</div>
+                <a href="https://www.youtube.com/watch?v=lhTHk_BWp1s" target="_blank" class="video-btn">📹 Ver Demonstração</a>
+
+                <div class="sets-grid">
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 1</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="4" data-set="1" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="4" data-set="1" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 2</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="4" data-set="2" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="4" data-set="2" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 3</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="4" data-set="3" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="4" data-set="3" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 4</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="4" data-set="4" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="4" data-set="4" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+                </div>
+
+                <div class="volume-display">
+                    <div class="volume-title">Volume deste exercício:</div>
+                    <div class="volume-value" id="exerciseVolume4">0 kg</div>
+                </div>
+
+                <div class="observation-field">
+                    <span class="observation-label">💡 Dica Técnica:</span>
+                    <span class="observation-text">Puxar até altura do peito, contrair omoplatas</span>
+                </div>
+
+                <button class="timer-btn" onclick="startTimer(75, this)">⏱️ Iniciar Descanso</button>
+                <span class="timer-display" style="display: none;">0:00</span>
+            </div>
+
+            <!-- EXERCÍCIO 5 -->
+            <div class="exercise" data-exercise="5">
+                <div class="exercise-header">
+                    <div class="exercise-name">Rosca Direta com Barra</div>
+                    <div class="last-workout-badge" id="lastWorkout5">Última vez: -</div>
+                </div>
+                <div class="exercise-details">3 séries × 12-15 repetições | Descanso: 60s</div>
+                <a href="https://www.youtube.com/watch?v=kwG2ipFRgfo" target="_blank" class="video-btn">📹 Ver Demonstração</a>
+
+                <div class="sets-grid">
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 1</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="5" data-set="1" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="5" data-set="1" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 2</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="5" data-set="2" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="5" data-set="2" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 3</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="5" data-set="3" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="5" data-set="3" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+                </div>
+
+                <div class="volume-display">
+                    <div class="volume-title">Volume deste exercício:</div>
+                    <div class="volume-value" id="exerciseVolume5">0 kg</div>
+                </div>
+
+                <div class="observation-field">
+                    <span class="observation-label">💡 Dica Técnica:</span>
+                    <span class="observation-text">Cotovelos fixos ao lado do corpo, subida controlada</span>
+                </div>
+
+                <button class="timer-btn" onclick="startTimer(60, this)">⏱️ Iniciar Descanso</button>
+                <span class="timer-display" style="display: none;">0:00</span>
+            </div>
+
+            <!-- EXERCÍCIO 6 -->
+            <div class="exercise" data-exercise="6">
+                <div class="exercise-header">
+                    <div class="exercise-name">Rosca Alternada com Halteres</div>
+                    <div class="last-workout-badge" id="lastWorkout6">Última vez: -</div>
+                </div>
+                <div class="exercise-details">3 séries × 10-12 repetições | Descanso: 60s</div>
+                <a href="https://www.youtube.com/watch?v=sAq_ocpRh_I" target="_blank" class="video-btn">📹 Ver Demonstração</a>
+
+                <div class="sets-grid">
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 1</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="6" data-set="1" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="6" data-set="1" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 2</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="6" data-set="2" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="6" data-set="2" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 3</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="6" data-set="3" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="6" data-set="3" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+                </div>
+
+                <div class="volume-display">
+                    <div class="volume-title">Volume deste exercício:</div>
+                    <div class="volume-value" id="exerciseVolume6">0 kg</div>
+                </div>
+
+                <div class="observation-field">
+                    <span class="observation-label">💡 Dica Técnica:</span>
+                    <span class="observation-text">Supinar punho na subida, evitar balanço do tronco</span>
+                </div>
+
+                <button class="timer-btn" onclick="startTimer(60, this)">⏱️ Iniciar Descanso</button>
+                <span class="timer-display" style="display: none;">0:00</span>
+            </div>
+
+            <!-- EXERCÍCIO 7 -->
+            <div class="exercise" data-exercise="7">
+                <div class="exercise-header">
+                    <div class="exercise-name">Rosca Martelo</div>
+                    <div class="last-workout-badge" id="lastWorkout7">Última vez: -</div>
+                </div>
+                <div class="exercise-details">3 séries × 12-15 repetições | Descanso: 45s</div>
+                <a href="https://www.youtube.com/watch?v=zC3nLlEvin4" target="_blank" class="video-btn">📹 Ver Demonstração</a>
+
+                <div class="sets-grid">
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 1</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="7" data-set="1" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="7" data-set="1" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 2</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="7" data-set="2" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="7" data-set="2" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+
+                    <div class="set-input-group">
+                        <div class="set-input-label">Série 3</div>
+                        <div class="set-inputs">
+                            <input type="number" class="weight-input" placeholder="kg" data-exercise="7" data-set="3" oninput="calculateVolume(); saveWeight(this)">
+                            <span>×</span>
+                            <input type="number" class="reps-input" placeholder="reps" data-exercise="7" data-set="3" oninput="calculateVolume(); saveReps(this)">
+                        </div>
+                        <button class="set-btn" onclick="toggleSet(this)">✓</button>
+                    </div>
+                </div>
+
+                <div class="volume-display">
+                    <div class="volume-title">Volume deste exercício:</div>
+                    <div class="volume-value" id="exerciseVolume7">0 kg</div>
+                </div>
+
+                <div class="observation-field">
+                    <span class="observation-label">💡 Dica Técnica:</span>
+                    <span class="observation-text">Polegar para cima durante todo movimento, trabalha braquial</span>
+                </div>
+
+                <button class="timer-btn" onclick="startTimer(45, this)">⏱️ Iniciar Descanso</button>
+                <span class="timer-display" style="display: none;">0:00</span>
+            </div>
+
+            <!-- Continue com os outros exercícios... (Vou adicionar resumidamente) -->
+            
+        </div>
+
+        <!-- RPE GLOBAL DO TREINO -->
+        <div class="rpe-section" style="background: #fff9e6; padding: 25px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border: 2px solid #ffc107;">
+            <h3 style="color: #856404; margin-bottom: 15px;">🎯 Como foi o treino de hoje?</h3>
+            
+            <div style="margin-bottom: 20px;">
+                <div class="rpe-title">Percepção de Esforço Geral (RPE - 1 a 10):</div>
+                <div class="rpe-scale">
+                    <button class="rpe-btn" data-rpe="1" onclick="selectGlobalRPE(this)">1</button>
+                    <button class="rpe-btn" data-rpe="2" onclick="selectGlobalRPE(this)">2</button>
+                    <button class="rpe-btn" data-rpe="3" onclick="selectGlobalRPE(this)">3</button>
+                    <button class="rpe-btn" data-rpe="4" onclick="selectGlobalRPE(this)">4</button>
+                    <button class="rpe-btn" data-rpe="5" onclick="selectGlobalRPE(this)">5</button>
+                    <button class="rpe-btn" data-rpe="6" onclick="selectGlobalRPE(this)">6</button>
+                    <button class="rpe-btn" data-rpe="7" onclick="selectGlobalRPE(this)">7</button>
+                    <button class="rpe-btn" data-rpe="8" onclick="selectGlobalRPE(this)">8</button>
+                    <button class="rpe-btn" data-rpe="9" onclick="selectGlobalRPE(this)">9</button>
+                    <button class="rpe-btn" data-rpe="10" onclick="selectGlobalRPE(this)">10</button>
+                </div>
+                <div style="font-size: 0.85em; color: #666; margin-top: 10px;">
+                    1-3: Muito leve | 4-6: Moderado | 7-8: Pesado | 9-10: Máximo esforço
+                </div>
+            </div>
+
+            <textarea class="rpe-feedback" id="globalFeedback" placeholder="Como você se sentiu no treino de hoje? (Energia, pump, dores, observações...)" style="min-height: 80px;" oninput="saveGlobalRPEFeedback(this)"></textarea>
+        </div>
+
+        <!-- NOTAS -->
+        <div class="notes-section">
+            <h3>📝 Notas do Treino</h3>
+            <textarea id="notes" placeholder="Como foi o treino hoje? Anote observações, sensações, ajustes necessários..."></textarea>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONCLUSÃO -->
+    <div class="modal" id="completionModal">
+        <div class="modal-content">
+            <div class="modal-icon">🏆</div>
+            <h2 class="modal-title">Treino Concluído!</h2>
+            <div class="modal-stats">
+                <div class="modal-stat-item"><strong>Tempo Total:</strong> <span id="modalTime">0</span></div>
+                <div class="modal-stat-item"><strong>Volume Total:</strong> <span id="modalVolume">0</span> kg</div>
+                <div class="modal-stat-item"><strong>Séries:</strong> <span id="modalSets">0</span></div>
+                <div class="modal-stat-item"><strong>Exercícios:</strong> <span id="modalExercises">7</span></div>
+            </div>
+            <button class="close-modal-btn" onclick="closeCompletionModal()">Até o próximo treino! 💪</button>
+        </div>
+    </div>
+
+    <script>
+        // VARIÁVEIS GLOBAIS
+        let activeTimer = null;
+        let workoutStartTime = null;
+        let workoutElapsedTime = 0;
+        let workoutTimerInterval = null;
+        let workoutPaused = false;
+
+        // CRONÔMETRO TOTAL DO TREINO
+        function startWorkoutTimer() {
+            if (!workoutStartTime) {
+                workoutStartTime = Date.now() - workoutElapsedTime;
+            } else if (workoutPaused) {
+                workoutStartTime = Date.now() - workoutElapsedTime;
+                workoutPaused = false;
+            }
+
+            workoutTimerInterval = setInterval(updateWorkoutTimer, 1000);
+            
+            document.getElementById('startWorkoutBtn').style.display = 'none';
+            document.getElementById('pauseWorkoutBtn').style.display = 'inline-block';
+            document.getElementById('stopWorkoutBtn').style.display = 'inline-block';
+        }
+
+        function pauseWorkoutTimer() {
+            clearInterval(workoutTimerInterval);
+            workoutElapsedTime = Date.now() - workoutStartTime;
+            workoutPaused = true;
+            
+            document.getElementById('pauseWorkoutBtn').textContent = '▶️ Retomar';
+            document.getElementById('pauseWorkoutBtn').onclick = startWorkoutTimer;
+        }
+
+        function stopWorkoutTimer() {
+            clearInterval(workoutTimerInterval);
+            // Timer para de contar mas não reseta (usado quando finaliza)
+        }
+
+        function updateWorkoutTimer() {
+            const elapsed = Date.now() - workoutStartTime;
+            const hours = Math.floor(elapsed / 3600000);
+            const minutes = Math.floor((elapsed % 3600000) / 60000);
+            const seconds = Math.floor((elapsed % 60000) / 1000);
+            
+            document.getElementById('totalTimer').textContent = 
+                `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        // TOGGLE SÉRIE
+        function toggleSet(button) {
+            button.classList.toggle('completed');
+            updateProgress();
+            saveProgress();
+        }
+
+        // ATUALIZAR PROGRESSO
+        function updateProgress() {
+            const allSets = document.querySelectorAll('.set-btn');
+            const completedSets = document.querySelectorAll('.set-btn.completed');
+            const percentage = (completedSets.length / allSets.length) * 100;
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = Math.round(percentage) + '% completo';
+            document.getElementById('completedSets').innerHTML = `${completedSets.length}<span class="stat-unit">/${allSets.length}</span>`;
+
+            // Exercícios completos
+            const exercises = document.querySelectorAll('.exercise');
+            let completedExercises = 0;
+            exercises.forEach(ex => {
+                const exSets = ex.querySelectorAll('.set-btn');
+                const exCompletedSets = ex.querySelectorAll('.set-btn.completed');
+                if (exSets.length === exCompletedSets.length && exSets.length > 0) {
+                    completedExercises++;
+                }
+            });
+            document.getElementById('completedExercises').innerHTML = `${completedExercises}<span class="stat-unit">/${exercises.length}</span>`;
+
+            if (percentage === 100) {
+                setTimeout(() => showCompletionModal(), 500);
+            }
+        }
+
+        // CALCULAR VOLUME TOTAL
+        function calculateVolume() {
+            let totalVolume = 0;
+            
+            // Para cada exercício
+            document.querySelectorAll('.exercise').forEach(exercise => {
+                const exerciseNum = exercise.dataset.exercise;
+                let exerciseVolume = 0;
+                
+                // Para cada série
+                const weightInputs = exercise.querySelectorAll('.weight-input');
+                const repsInputs = exercise.querySelectorAll('.reps-input');
+                
+                weightInputs.forEach((weightInput, index) => {
+                    const weight = parseFloat(weightInput.value) || 0;
+                    const reps = parseFloat(repsInputs[index].value) || 0;
+                    exerciseVolume += weight * reps;
+                });
+                
+                // Atualizar volume do exercício
+                const volumeDisplay = document.getElementById(`exerciseVolume${exerciseNum}`);
+                if (volumeDisplay) {
+                    volumeDisplay.textContent = `${exerciseVolume.toFixed(0)} kg`;
+                }
+                
+                totalVolume += exerciseVolume;
+            });
+            
+            document.getElementById('totalVolume').innerHTML = `${totalVolume.toFixed(0)}<span class="stat-unit">kg</span>`;
+        }
+
+        // SALVAR PESO
+        function saveWeight(input) {
+            const exercise = input.dataset.exercise;
+            const set = input.dataset.set;
+            const weight = input.value;
+            
+            let weights = JSON.parse(localStorage.getItem('workoutWeights')) || {};
+            const key = `ex${exercise}_set${set}`;
+            weights[key] = weight;
+            
+            localStorage.setItem('workoutWeights', JSON.stringify(weights));
+        }
+
+        // SALVAR REPS
+        function saveReps(input) {
+            const exercise = input.dataset.exercise;
+            const set = input.dataset.set;
+            const reps = input.value;
+            
+            let repsData = JSON.parse(localStorage.getItem('workoutReps')) || {};
+            const key = `ex${exercise}_set${set}`;
+            repsData[key] = reps;
+            
+            localStorage.setItem('workoutReps', JSON.stringify(repsData));
+        }
+
+        // CARREGAR DADOS
+        function loadWorkoutData() {
+            // Carregar pesos
+            const weights = JSON.parse(localStorage.getItem('workoutWeights')) || {};
+            document.querySelectorAll('.weight-input').forEach(input => {
+                const exercise = input.dataset.exercise;
+                const set = input.dataset.set;
+                const key = `ex${exercise}_set${set}`;
+                if (weights[key]) {
+                    input.value = weights[key];
+                }
+            });
+
+            // Carregar reps
+            const reps = JSON.parse(localStorage.getItem('workoutReps')) || {};
+            document.querySelectorAll('.reps-input').forEach(input => {
+                const exercise = input.dataset.exercise;
+                const set = input.dataset.set;
+                const key = `ex${exercise}_set${set}`;
+                if (reps[key]) {
+                    input.value = reps[key];
+                }
+            });
+
+            // Carregar RPE global
+            const globalRPE = localStorage.getItem('globalRPE');
+            if (globalRPE) {
+                document.querySelectorAll('.rpe-btn[data-rpe]').forEach(btn => {
+                    if (!btn.dataset.exercise && btn.dataset.rpe === globalRPE) {
+                        btn.classList.add('selected');
+                    }
+                });
+            }
+
+            // Carregar feedback global
+            const globalFeedback = localStorage.getItem('globalRPEFeedback');
+            if (globalFeedback && document.getElementById('globalFeedback')) {
+                document.getElementById('globalFeedback').value = globalFeedback;
+            }
+
+            // Carregar histórico e mostrar comparação
+            loadHistory();
+            
+            calculateVolume();
+        }
+
+        // TIMER DE DESCANSO
+        function startTimer(seconds, button) {
+            // Se o botão está no modo "Iniciar Próxima Série", apenas marcar a próxima série
+            if (button.classList.contains('blinking')) {
+                const exercise = button.closest('.exercise');
+                const setButtons = exercise.querySelectorAll('.set-btn');
+                
+                let nextSet = null;
+                for (let i = 0; i < setButtons.length; i++) {
+                    if (!setButtons[i].classList.contains('completed')) {
+                        nextSet = setButtons[i];
+                        break;
+                    }
+                }
+                
+                if (nextSet) {
+                    nextSet.classList.add('completed');
+                    updateProgress();
+                    saveProgress();
+                }
+                
+                button.classList.remove('blinking');
+                button.textContent = '⏱️ Iniciar Descanso';
+                return;
+            }
+
+            if (activeTimer) {
+                clearInterval(activeTimer);
+            }
+
+            document.querySelectorAll('.timer-btn').forEach(btn => {
+                btn.classList.remove('blinking');
+                if (btn.textContent.includes('🔔')) {
+                    btn.textContent = '⏱️ Iniciar Descanso';
+                }
+            });
+
+            const timerDisplay = button.nextElementSibling;
+            timerDisplay.style.display = 'inline-block';
+            timerDisplay.style.background = '#dc0000';
+            let timeLeft = seconds;
+
+            function playSound() {
+                const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZQA0PVqzn77BdGAg+ltryxnMoBSp+y/DglEIKElyx6OyrWBUIQ5zd8sFuJAUuh9Dz1YU2Bhxqvu7mnkENDlOq5e+0YRsIPJTY8sp2KwUme8rx4JdECg9bsOjurlsXB0GZ3PLEcSYELIXN8tiKOQcYX7Xo8KZPFAtCm93wwm4lBS2Cz/PZizoIGGS56+mjUBALUpzh8bdjHAU4k9jzzn0vBSh+zO/hlUMKFFm05O+zYBoIMpPa88p3LAUmecvu45ZFCxBYsPDqsV4bCDuU2vPKdisFJnrM7eSaSw0OWKzn77FfGgg8lNrzyHUrBSV6yu/ilkULEFiw6e2vXBgHPpbZ88p3LAUmeszu45ZFDBBYsOntsFwYB0Ga3fPFcScFLYTO89iKOAcZZbrp7atWGgY/m9vwwnMmBSx/zO7hlkULEVix6OytWRUHQpvc8L1tJAUsgs/z2Yo6CBhkuunuq1UbCECY3fC9byQFLIHP89eHNggaZ7vq7qxWGQc+mNvwwm8mBSx+zO/ilUULEVmw6OytWhYGQZvc8MJ0JwUthM7z2Is5CBhkvOnuqVQaCkGY3PC+biUFLILO89eIOQcZZbnp7qxVGgk+l9vywHElBSx/y+7ilkULElmw6OytWhYHQprc8MNzKAUtgs/z2Io6CBhnu+nsr1YbCT+X2/LDcSYEK37L7+OWRQ0SWrDo7K1aFgdBmNzywnIlBSx/zu/jlUMNElqt6O6vWhcIPJTa8sp3KwUlesvv45ZEDBFYr+ntr1sYCDuU2vLKdywFJnnM7+OVRAsQWK/p7a9dGQg7lNjzx3YtBSV6yu/jlUMLEFaw6e2vWxkIO5PY88p2KwUlesvv4pRDChFZr+jtr1wYCDqU2PPIdisGJHnK7+OWRQwQWa/p7a9dGAc7lNjzx3YtBSV5y+/jlUQLE1qv6e2vXBkHO5LZ88p3LAUkesvv4pVECxBZr+nur10YBz2T2fPKdSwFJXrK7+KWRAsRWK/o7a9cGAc9k9jzx3YtBSV5y+/jlkQLEVmv6O2vXBgHPZPY88h2KwUlecrv45ZFDBBZr+jtr1wYBz+S2PPKdiwFJnrK7+OWRAwRWa/o7K9dGAc9k9nzynUsBS56y+/ilkQLE1mv6O2vXRgHPZPY88h2LQUlesvv4pVFCxFZr+jtr1wYBz+S2PPI');
+                audio.play().catch(() => {});
+            }
+
+            activeTimer = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                timerDisplay.textContent = minutes + ':' + (secs < 10 ? '0' : '') + secs;
+
+                if (timeLeft <= 0) {
+                    clearInterval(activeTimer);
+                    activeTimer = null;
+                    timerDisplay.textContent = 'Descanso finalizado!';
+                    timerDisplay.style.background = '#28a745';
+                    playSound();
+                    
+                    button.classList.add('blinking');
+                    button.textContent = '🔔 Iniciar Próxima Série';
+                    
+                    setTimeout(() => {
+                        timerDisplay.style.display = 'none';
+                    }, 3000);
+                }
+            }, 1000);
+        }
+
+        // RPE - SELEÇÃO GLOBAL
+        function selectGlobalRPE(button) {
+            const rpe = button.dataset.rpe;
+            
+            // Desmarcar outros
+            document.querySelectorAll('.rpe-btn[data-rpe]').forEach(btn => {
+                if (!btn.dataset.exercise) { // Só os globais
+                    btn.classList.remove('selected');
+                }
+            });
+            
+            button.classList.add('selected');
+            
+            // Salvar RPE global
+            localStorage.setItem('globalRPE', rpe);
+        }
+
+        // RPE - FEEDBACK GLOBAL
+        function saveGlobalRPEFeedback(textarea) {
+            const feedback = textarea.value;
+            localStorage.setItem('globalRPEFeedback', feedback);
+        }
+
+        // SALVAR PROGRESSO
+        function saveProgress() {
+            const progress = {
+                completedSets: [],
+                notes: document.getElementById('notes') ? document.getElementById('notes').value : '',
+                date: new Date().toISOString()
+            };
+
+            document.querySelectorAll('.set-btn.completed').forEach(btn => {
+                const exercise = btn.closest('.exercise').dataset.exercise;
+                const setNumber = btn.textContent;
+                progress.completedSets.push({exercise, setNumber});
+            });
+
+            localStorage.setItem('workoutProgress', JSON.stringify(progress));
+        }
+
+        // HISTÓRICO
+        function saveToHistory() {
+            // Capturar dados completos do treino
+            const workout = {
+                date: new Date().toISOString(),
+                duration: document.getElementById('totalTimer').textContent,
+                volume: document.getElementById('totalVolume').textContent,
+                exercises: []
+            };
+
+            document.querySelectorAll('.exercise').forEach(ex => {
+                const exerciseNum = ex.dataset.exercise;
+                const exerciseName = ex.querySelector('.exercise-name').textContent;
+                const sets = [];
+
+                ex.querySelectorAll('.set-input-group').forEach((setGroup, index) => {
+                    const weightInput = setGroup.querySelector('.weight-input');
+                    const repsInput = setGroup.querySelector('.reps-input');
+                    
+                    sets.push({
+                        weight: weightInput.value || 0,
+                        reps: repsInput.value || 0
+                    });
+                });
+
+                workout.exercises.push({
+                    id: exerciseNum,
+                    name: exerciseName,
+                    sets: sets
+                });
+            });
+
+            // Salvar no histórico
+            let history = JSON.parse(localStorage.getItem('workoutHistory')) || [];
+            history.unshift(workout); // Adiciona no início
+            
+            // Manter apenas últimos 5 treinos
+            if (history.length > 5) {
+                history = history.slice(0, 5);
+            }
+            
+            localStorage.setItem('workoutHistory', JSON.stringify(history));
+        }
+
+        // CARREGAR E EXIBIR HISTÓRICO
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('workoutHistory')) || [];
+            const historyContent = document.getElementById('historyContent');
+
+            if (history.length === 0) {
+                historyContent.innerHTML = '<p style="color: #666;">Nenhum treino anterior registrado. Complete este treino para começar seu histórico!</p>';
+                return;
+            }
+
+            let html = '';
+            history.forEach((workout, index) => {
+                const date = new Date(workout.date);
+                const dateStr = date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                
+                html += `
+                    <div class="history-item">
+                        <div class="history-date">📅 ${dateStr} ${index === 0 ? '(Último treino)' : ''}</div>
+                        <div class="history-data">
+                            ⏱️ Duração: ${workout.duration} | 📊 Volume: ${workout.volume}
+                        </div>
+                    </div>
+                `;
+            });
+
+            historyContent.innerHTML = html;
+
+            // Comparar com último treino e exibir badges
+            if (history.length > 0) {
+                const lastWorkout = history[0];
+                lastWorkout.exercises.forEach(exercise => {
+                    const badge = document.getElementById(`lastWorkout${exercise.id}`);
+                    if (badge && exercise.sets.length > 0) {
+                        const firstSet = exercise.sets[0];
+                        badge.textContent = `Última vez: ${firstSet.weight}kg × ${firstSet.reps} reps`;
+                        badge.style.display = 'block';
+                    }
+                });
+            }
+        }
+
+        // TOGGLE HISTÓRICO
+        function toggleHistory() {
+            const content = document.getElementById('historyContent');
+            content.classList.toggle('show');
+            
+            const btn = document.querySelector('.history-toggle');
+            if (content.classList.contains('show')) {
+                btn.textContent = 'Esconder';
+            } else {
+                btn.textContent = 'Ver Histórico';
+            }
+        }
+
+        // RESETAR TREINO
+        function resetWorkout() {
+            // Desmarcar todas as séries
+            document.querySelectorAll('.set-btn.completed').forEach(btn => {
+                btn.classList.remove('completed');
+            });
+
+            // Limpar notas
+            if (document.getElementById('notes')) {
+                document.getElementById('notes').value = '';
+            }
+
+            // Limpar RPE global
+            document.querySelectorAll('.rpe-btn[data-rpe]').forEach(btn => {
+                if (!btn.dataset.exercise) {
+                    btn.classList.remove('selected');
+                }
+            });
+            if (document.getElementById('globalFeedback')) {
+                document.getElementById('globalFeedback').value = '';
+            }
+            localStorage.removeItem('globalRPE');
+            localStorage.removeItem('globalRPEFeedback');
+
+            // Atualizar progresso
+            updateProgress();
+
+            // Limpar dados salvos de séries e notas (manter cargas e reps)
+            localStorage.removeItem('workoutProgress');
+            
+            // Resetar cronômetro
+            workoutStartTime = null;
+            workoutElapsedTime = 0;
+            workoutPaused = false;
+            clearInterval(workoutTimerInterval);
+            document.getElementById('totalTimer').textContent = '00:00:00';
+            document.getElementById('startWorkoutBtn').style.display = 'inline-block';
+            document.getElementById('pauseWorkoutBtn').style.display = 'none';
+            document.getElementById('stopWorkoutBtn').style.display = 'none';
+        }
+
+        // MODAL DE CONCLUSÃO
+        function showCompletionModal() {
+            stopWorkoutTimer();
+            
+            // Salvar treino no histórico
+            saveToHistory();
+            
+            // Atualizar modal com estatísticas
+            document.getElementById('modalTime').textContent = document.getElementById('totalTimer').textContent;
+            document.getElementById('modalVolume').textContent = document.getElementById('totalVolume').textContent.replace('kg', '');
+            document.getElementById('modalSets').textContent = document.querySelectorAll('.set-btn.completed').length;
+            
+            document.getElementById('completionModal').classList.add('show');
+        }
+
+        function closeCompletionModal() {
+            document.getElementById('completionModal').classList.remove('show');
+            resetWorkout();
+            
+            // Recarregar histórico atualizado
+            loadHistory();
+        }
+
+        // INICIALIZAR
+        window.addEventListener('load', () => {
+            loadWorkoutData();
+        });
+
+        // Salvar notas automaticamente
+        if (document.getElementById('notes')) {
+            document.getElementById('notes').addEventListener('input', saveProgress);
+        }
+    </script>
+</body>
+</html>
